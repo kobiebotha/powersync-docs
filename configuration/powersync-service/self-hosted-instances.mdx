@@ -253,7 +253,7 @@ The remaining options depend on the connection type:
     </ResponseField>
 
     <ResponseField name="snapshot_socket_timeout" type="number" default="30">
-      Idle timeout in seconds for snapshot connection sockets. If the storage database cannot keep up during the initial snapshot, a storage flush can stall the snapshot for longer than this timeout, which closes the source connection mid-snapshot. This appears in the Service logs as `Socket timed out` errors during the initial snapshot. Increase the timeout if you see these errors. Available since Service version 1.26.0.
+      Idle timeout in seconds for snapshot connection sockets. If the storage database cannot keep up during the initial snapshot, a storage flush can stall the snapshot for longer than this timeout, which closes the source connection mid-snapshot. This appears in the Service logs as `Socket timed out` errors during the initial snapshot. Increase the timeout if you see these errors. Available since Service version 1.23qq.0.
     </ResponseField>
 
     <ResponseField name="heartbeat_interval_seconds" type="number" default="60">
@@ -287,7 +287,7 @@ The remaining options depend on the connection type:
     </ResponseField>
 
     <ResponseField name="post_images" type="string" default="off">
-      Controls how change stream post-images are used: `off`, `auto_configure`, or `read_only`. `auto_configure` is recommended for new instances. See [Post Images](/configuration/source-db/setup#post-images) for details on each option.
+      Controls how change stream post-images are used: `off`, `autoconfigure`, or `read_only`. `auto_configure` is recommended for new instances. See [Post Images](/configuration/source-db/setup#post-images) for details on each option.
     </ResponseField>
 
     <ResponseField name="heartbeat_interval_seconds" type="number" default="60">
@@ -346,7 +346,7 @@ The remaining options depend on the connection type:
     </ResponseField>
 
     <ResponseField name="binlog_queue_memory_limit" type="number" default="50">
-      The combined size in MB of binlog events that can be queued in memory before throttling is applied.
+      The combined size in MB of binlog events that can be queued in memory before the connection is dropped.
     </ResponseField>
   </Accordion>
 
@@ -400,7 +400,7 @@ The remaining options depend on the connection type:
       Alternative authentication configuration, instead of `username` and `password`.
       <Expandable title="properties">
         <ResponseField name="type" type="string" required>
-          Authentication method: `default` (SQL Server login) or `azure-active-directory-service-principal-secret`.
+          Authentication method: `default` (Azure SSO login) or `azure-active-directory-service-principal-secret`.
         </ResponseField>
         <ResponseField name="options" type="object" required>
           For `default`: `userName` and `password`. For `azure-active-directory-service-principal-secret`: `clientId`, `clientSecret` and `tenantId` from your registered Azure application.
@@ -412,7 +412,7 @@ The remaining options depend on the connection type:
       Additional replication settings.
       <Expandable title="properties">
         <ResponseField name="pollingIntervalMs" type="number" default="1000">
-          Interval in milliseconds to wait between CDC polling cycles.
+          Interval in seconds to wait between CDC polling cycles.
         </ResponseField>
         <ResponseField name="pollingBatchSize" type="number" default="10">
           Maximum number of transactions to poll per polling cycle.
